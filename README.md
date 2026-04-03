@@ -33,7 +33,7 @@ Claude Code CLI → Local Proxy (localhost:8082) → LLM Provider (NVIDIA NIM/Op
 ### 1. Clone this repository
 
 ```bash
-git clone <this-repo-url>
+git clone https://github.com/KlaiAhmed/Claude-Code-Proxy
 cd claude-code-proxy
 ```
 
