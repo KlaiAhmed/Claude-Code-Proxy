@@ -14,8 +14,14 @@ Claude Code CLI → Local Proxy (localhost:8082) → LLM Provider (NVIDIA NIM/Op
 ## Prerequisites
 
 1. **Install Claude Code CLI**
+
+  - Windows PowerShell:
    ```bash
-   npm install -g @anthropic-ai/claude-code
+   irm https://claude.ai/install.ps1 | iex
+   ```
+  - Linux/macOS Terminal:
+   ```bash
+  curl -fsSL https://claude.ai/install.sh | bash
    ```
 
 2. **Get an API Key** from one of these providers:
@@ -39,26 +45,7 @@ Copy the example environment file and add your API key:
 cp .env.example .env
 ```
 
-Edit `.env` and add your NVIDIA NIM API key (or OpenRouter key):
-
-```env
-# API key
-NVIDIA_NIM_API_KEY="api-key-placeholder"
-
-# Assign model IDs from API
-
-# Opus → GLM5 (multimodal + thinking mode, best for complex tasks but slower)
-MODEL_OPUS="nvidia_nim/z-ai/glm5"
-
-# Sonnet → Kimi K2.5 (multimodal + thinking mode)
-MODEL_SONNET="nvidia_nim/moonshotai/kimi-k2.5"
-
-# Haiku → Kimi K2 Instruct (lighter, faster, great for quick tasks)
-MODEL_HAIKU="nvidia_nim/moonshotai/kimi-k2-instruct"
-
-# Default fallback
-MODEL="nvidia_nim/moonshotai/kimi-k2-instruct"
-```
+Edit `.env` and add your NVIDIA NIM API key (or OpenRouter key)
 
 ### 3. Build and run the container
 
@@ -103,17 +90,7 @@ Claude Code will now route requests through your local proxy to your chosen LLM 
 | `ANTHROPIC_AUTH_TOKEN` | `""` | Empty - not needed for this setup |
 | `ANTHROPIC_API_KEY` | `"freecc"` | Arbitrary value required by Claude Code; the proxy handles real auth |
 
-## Using OpenRouter Instead
 
-To use OpenRouter, modify your `.env` file:
-
-```env
-OPENROUTER_API_KEY="your-openrouter-key"
-MODEL_OPUS="openrouter/anthropic/claude-3-opus"
-MODEL_SONNET="openrouter/anthropic/claude-3-sonnet"
-MODEL_HAIKU="openrouter/anthropic/claude-3-haiku"
-MODEL="openrouter/anthropic/claude-3-sonnet"
-```
 
 ## Troubleshooting
 
