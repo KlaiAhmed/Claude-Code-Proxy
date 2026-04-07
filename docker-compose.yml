@@ -8,4 +8,10 @@
         - .env
       ports:
         - "8082:8082"
+      volumes:
+        - "${CLAUDE_WORKSPACE}:/app/agent_workspace"
+        - "${ALLOWED_DIR}:/app/allowed_dir"
+      environment:
+        - CLAUDE_WORKSPACE=/app/agent_workspace
+        - ALLOWED_DIR=/app/allowed_dir
       restart: unless-stopped
