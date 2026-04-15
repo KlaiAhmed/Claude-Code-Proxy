@@ -1,0 +1,38 @@
+# Git & CI
+free-claude-code/.github
+free-claude-code/.gitignore
+free-claude-code/.git
+
+# Tests
+free-claude-code/tests
+
+# Docs & misc
+free-claude-code/README.md
+free-claude-code/AGENTS.md
+free-claude-code/CLAUDE.md
+free-claude-code/LICENSE
+free-claude-code/pic.png
+free-claude-code/claude-pick
+
+# Env files — never bake these into the image
+free-claude-code/.env
+free-claude-code/.env.example
+.env
+.env.example
+
+# Python version file — Docker controls this, not pyenv
+free-claude-code/.python-version
+
+# Python cache
+free-claude-code/__pycache__
+free-claude-code/**/*.pyc
+free-claude-code/**/*.pyo
+free-claude-code/.pytest_cache
+free-claude-code/.ruff_cache
+free-claude-code/.mypy_cache
+
+# Repo meta (outside the project)
+.gitignore
+README.md
+Dockerfile
+docker-compose.yml

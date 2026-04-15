@@ -1,19 +1,24 @@
-FROM python:3.12-slim
+# ── Stage 1: builder ─────────────────────────────────────────
+FROM python:3.14-slim AS builder
 
-# Install system deps
-RUN apt-get update && apt-get install -y git curl && rm -rf /var/lib/apt/lists/*
-
-# Install uv
 RUN pip install uv
-
-# Clone the repo
-RUN git clone https://github.com/Alishahryar1/free-claude-code.git /app
 
 WORKDIR /app
 
-# Install project dependencies
-RUN uv sync
+COPY free-claude-code/pyproject.toml free-claude-code/uv.lock ./
+
+RUN uv sync --no-dev --frozen --no-install-project --python python3.14
+
+# ── Stage 2: runtime ─────────────────────────────────────────
+FROM python:3.14-slim AS runtime
+
+WORKDIR /app
+
+COPY --from=builder /app/.venv /app/.venv
+COPY free-claude-code/ .
+
+ENV PATH="/app/.venv/bin:$PATH"
 
 EXPOSE 8082
 
-CMD ["uv", "run", "uvicorn", "server:app", "--host", "0.0.0.0", "--port", "8082"]
+CMD ["uvicorn", "server:app", "--host", "0.0.0.0", "--port", "8082"]
