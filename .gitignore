@@ -1,1 +1,11 @@
+# Secrets
 .env
+free-claude-code/.env
+
+# Python cache
+free-claude-code/__pycache__/
+free-claude-code/**/*.pyc
+free-claude-code/**/*.pyo
+free-claude-code/.pytest_cache/
+free-claude-code/.ruff_cache/
+free-claude-code/.mypy_cache/
