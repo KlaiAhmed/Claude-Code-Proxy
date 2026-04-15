@@ -9,3 +9,11 @@ free-claude-code/**/*.pyo
 free-claude-code/.pytest_cache/
 free-claude-code/.ruff_cache/
 free-claude-code/.mypy_cache/
+free-claude-code/.claude
+free-claude-code/.cursor
+free-claude-code/.serena
+free-claude-code/.venv
+free-claude-code/agent_workspace
+free-claude-code/server.log
+free-claude-code/.coverage
+free-claude-code/llama_cache
