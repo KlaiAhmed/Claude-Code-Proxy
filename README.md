@@ -92,6 +92,18 @@ Claude Code will now route requests through your local proxy to your chosen LLM 
 
 
 
+## Folder Structure
+
+```
+claude-code-proxy/
+├── .env.example          # Template for environment variables (copy to .env and fill in your keys)
+├── .env                  # Your actual environment config (not committed to git)
+├── Dockerfile            # Multi-stage build: installs deps then runs the proxy
+├── docker-compose.yml    # Orchestrates the proxy container (port, env, restart policy)
+├── free-claude-code/     # Vendored source of the free-claude-code proxy
+└── README.md             # You are here
+```
+
 ## Troubleshooting
 
 - **Port already in use:** Change the port mapping in `docker-compose.yml` and update `ANTHROPIC_BASE_URL` accordingly
